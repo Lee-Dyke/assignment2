@@ -1,21 +1,25 @@
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.ArrayList;
 import javax.imageio.ImageIO;
 import javax.swing.*;
+import java.util.ArrayList;
 
 // This panel represents the animated part of the view with the car images.
 
 public class DrawPanel extends JPanel {
     // Just a single image, TODO: Generalize
-    BufferedImage volvoImage;
+
+    ArrayList<BufferedImage> carsPics = new ArrayList<BufferedImage>();
     // To keep track of a single car's position
-    Point volvoPoint = new Point();
+
+    ArrayList<Point> points = new ArrayList<Point>();
 
     // TODO: Make this general for all cars
-    void moveit(int x, int y) {
-        volvoPoint.x = x;
-        volvoPoint.y = y;
+    void moveit(int carIndex, int x, int y) {
+        points.get(carIndex).x = x;
+        points.get(carIndex).y = y;
     }
 
     // Initializes the panel and reads the images
@@ -23,12 +27,16 @@ public class DrawPanel extends JPanel {
         this.setDoubleBuffered(true);
         this.setPreferredSize(new Dimension(x, y));
         this.setBackground(Color.green);
+        points.add(new Point(0, 0));
+        points.add(new Point(200, 200));
         // Print an error message in case file is not found with a try/catch block
         try {
             // You can remove the "pics" part if running outside of IntelliJ and
             // everything is in the same folder.
             // volvoImage = ImageIO.read(new File("Volvo240.jpg"));
-            volvoImage = ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg"));
+            carsPics.add(ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg")));
+            carsPics.add(ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Saab95.jpg")));
+
         } catch (IOException ex)
         {
             ex.printStackTrace();
@@ -40,6 +48,9 @@ public class DrawPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(volvoImage, volvoPoint.x, volvoPoint.y, null); // see javadoc for more info on the parameters
+        for (int i=0; i < carsPics.size(); i++) {
+            g.drawImage(carsPics.get(i), points.get(i).x, points.get(i).y, this);
+        }
+
     }
 }

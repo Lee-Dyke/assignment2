@@ -15,7 +15,7 @@ import java.awt.event.ActionListener;
 
 public class CarView extends JFrame {
     public static final int X = 800;
-    public static final int Y = 800;
+    public static final int Y = 650;
 
     // The controller member
     CarController carC;
@@ -51,7 +51,6 @@ public class CarView extends JFrame {
         this.setTitle(title);
         this.setPreferredSize(new Dimension(X,Y));
         this.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
-
         this.add(drawPanel);
 
         SpinnerModel spinnerModel =
@@ -97,6 +96,27 @@ public class CarView extends JFrame {
         // TODO: Create more for each component as necessary
         gasButton.addActionListener(e -> {
             carC.gas(gasAmount);
+        });
+        brakeButton.addActionListener(e -> {
+            carC.brake(gasAmount);
+        });
+        leftButton.addActionListener(e -> {
+            carC.turnLeft();
+        });
+        rightButton.addActionListener(e -> {
+            carC.turnRight();
+        });
+        turboOnButton.addActionListener(e -> {
+            carC.turboOn();
+        });
+        turboOffButton.addActionListener(e -> {
+            carC.turboOff();
+        });
+        startButton.addActionListener(e -> {
+            carC.start();
+        });
+        stopButton.addActionListener(e -> {
+            carC.stop();
         });
 
         // Make the panel layout more compact
